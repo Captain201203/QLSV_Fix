@@ -4,6 +4,7 @@ import path from "path";
 import studentRoute from "./routes/student/route.js";
 import classRoute from "./routes/class/route.js";
 import subjectRoute from "./routes/subject/route.js";
+import scheduleRoute from "./routes/schedule/route.js";
 import { connectDB } from "./config/db.js";
 import cors from "cors";
 import accountRoute from "./routes/account/route.js";
@@ -39,6 +40,7 @@ app.get("/subject", (req, res) => {
 app.use("/students", studentRoute);
 app.use("/classes", classRoute);
 app.use("/subjects", subjectRoute);
+app.use("/schedules", scheduleRoute);
 app.use("/accounts", accountRoute);
 const startServer = async () => {
   try {

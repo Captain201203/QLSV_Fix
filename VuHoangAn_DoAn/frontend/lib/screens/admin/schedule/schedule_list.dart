@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../../models/schedule.dart';
+import '../../../services/schedule_service.dart';
+import '../../../services/class_service.dart';
+import '../../../models/class.dart';
 import 'schedule_form.dart';
 
-// -----------------Widget chính hiển thị danh sách thời khóa biểu---------------
 class ScheduleListPage extends StatefulWidget {
   const ScheduleListPage({super.key});
 
@@ -10,105 +12,207 @@ class ScheduleListPage extends StatefulWidget {
   State<ScheduleListPage> createState() => _ScheduleListPageState();
 }
 
-// ------------State của trang — chứa danh sách lịch học và các thao tác CRUD----------------
 class _ScheduleListPageState extends State<ScheduleListPage> {
-  // Danh sách thời khóa biểu mẫu ban đầu
-  List<Schedule> schedules = [
-    Schedule(
-      id: '1',
-      subject: 'Toán',
-      day: 'Thứ Hai',
-      time: '08:00 - 10:00',
-      room: 'A101',
-    ),
-    Schedule(
-      id: '2',
-      subject: 'Lập trình',
-      day: 'Thứ Ba',
-      time: '10:00 - 12:00',
-      room: 'B202',
-    ),
-  ];
+  List<Schedule> _schedules = [];
+  List<Class> _classes = [];
+  String? _selectedClassName;
+  DateTime _currentWeek = DateTime.now();
+  bool _loading = true;
 
-  // Thêm lịch học mới vào danh sách
-  void _add(Schedule s) => setState(() => schedules.add(s));
-
-  // Sửa thông tin lịch học có sẵn
-  void _edit(Schedule s) {
-    final idx = schedules.indexWhere((e) => e.id == s.id);
-    if (idx != -1) setState(() => schedules[idx] = s);
+  @override
+  void initState() {
+    super.initState();
+    _loadClasses();
   }
 
-  // Xóa lịch học theo id
-  void _delete(String id) =>
-      setState(() => schedules.removeWhere((e) => e.id == id));
+  Future<void> _loadClasses() async {
+    try {
+      final classes = await ClassService.getClasses();
+      setState(() {
+        _classes = classes;
+        if (classes.isNotEmpty) {
+          _selectedClassName = classes.first.className;
+          _loadSchedules();
+        }
+      });
+    } catch (e) {
+      setState(() => _loading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Lỗi tải danh sách lớp: $e')),
+      );
+    }
+  }
 
-  // Mở form thêm/sửa lịch học
-  Future<void> _open({Schedule? schedule}) async {
-    final res = await Navigator.push<Schedule?>(
-      context,
-      MaterialPageRoute(builder: (_) => ScheduleFormPage(schedule: schedule)),
+  Future<void> _loadSchedules() async {
+    if (_selectedClassName == null) return;
+    
+    setState(() => _loading = true);
+    try {
+      final from = _getStartOfWeek(_currentWeek);
+      final to = _getEndOfWeek(_currentWeek);
+      final schedules = await ScheduleService.getByClass(
+        className: _selectedClassName!,
+        from: from,
+        to: to,
+      );  
+      setState(() => _schedules = schedules);
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Lỗi tải TKB: $e')),
+      );
+    } finally {
+      setState(() => _loading = false);
+    }
+  }
+
+  DateTime _getStartOfWeek(DateTime date) {
+    return date.subtract(Duration(days: date.weekday - 1));
+  }
+
+  DateTime _getEndOfWeek(DateTime date) {
+    return _getStartOfWeek(date).add(const Duration(days: 6));
+  }
+
+  void _prevWeek() {
+    setState(() => _currentWeek = _currentWeek.subtract(const Duration(days: 7)));
+    _loadSchedules();
+  }
+
+  void _nextWeek() {
+    setState(() => _currentWeek = _currentWeek.add(const Duration(days: 7)));
+    _loadSchedules();
+  }
+
+  Future<void> _deleteSchedule(Schedule schedule) async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Xác nhận xóa'),
+        content: Text('Xóa lịch học "${schedule.subjectName}"?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Hủy'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Xóa', style: TextStyle(color: Colors.red)),
+          ),
+        ],
+      ),
     );
-    if (res != null) {
-      if (schedule == null) {
-        _add(res); // Thêm mới nếu schedule là null
-      } else {
-        _edit(res); // Cập nhật nếu đang sửa
+
+    if (confirm == true) {
+      try {
+        await ScheduleService.delete(schedule.id);
+        _loadSchedules();
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Xóa lịch thành công')),
+        );
+      } catch (e) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Lỗi xóa lịch: $e')),
+        );
       }
     }
   }
 
-  // --------------Giao diện hiển thị danh sách lịch học--------------
   @override
   Widget build(BuildContext context) {
+    final from = _getStartOfWeek(_currentWeek);
+    final to = _getEndOfWeek(_currentWeek);
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Thời khóa biểu')),
-      body: ListView.builder(
-        padding: const EdgeInsets.all(12),
-        itemCount: schedules.length,
-        itemBuilder: (context, i) {
-          final s = schedules[i];
-          return Card(
-            child: ListTile(
-              // Avatar biểu tượng môn học
-              leading: CircleAvatar(
-                backgroundColor: Theme.of(
-                  context,
-                ).primaryColor.withValues(alpha: 0.12),
-                child: const Icon(Icons.book, color: Colors.blue),
-              ),
-              // Hiển thị tên môn học
-              title: Text(
-                s.subject,
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
-              // Hiển thị ngày, giờ và phòng học
-              subtitle: Text('${s.day} • ${s.time}\nPhòng: ${s.room}'),
-              isThreeLine: true,
-              // Các nút chỉnh sửa và xóa
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // Nút sửa
-                  IconButton(
-                    icon: const Icon(Icons.edit, color: Colors.blue),
-                    onPressed: () => _open(schedule: s),
-                  ),
-                  // Nút xóa
-                  IconButton(
-                    icon: const Icon(Icons.delete, color: Colors.red),
-                    onPressed: () => _delete(s.id),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
+      appBar: AppBar(
+        title: const Text('Quản lý TKB'),
+        actions: [
+          IconButton(onPressed: _prevWeek, icon: const Icon(Icons.chevron_left)),
+          Center(child: Text('${from.day}/${from.month} - ${to.day}/${to.month}')),
+          IconButton(onPressed: _nextWeek, icon: const Icon(Icons.chevron_right)),
+        ],
       ),
-      // Nút nổi để thêm lịch học mới
+      body: Column(
+        children: [
+          // Filter theo lớp
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: DropdownButtonFormField<String>(
+              value: _selectedClassName,
+              decoration: const InputDecoration(
+                labelText: 'Chọn lớp',
+                border: OutlineInputBorder(),
+              ),
+              items: _classes.map((c) => DropdownMenuItem(
+                value: c.className,
+                child: Text(c.className),
+              )).toList(),
+              onChanged: (value) {
+                setState(() => _selectedClassName = value);
+                _loadSchedules();
+              },
+            ),
+          ),
+          
+          // Danh sách TKB
+          Expanded(
+            child: _loading
+                ? const Center(child: CircularProgressIndicator())
+                : RefreshIndicator(
+                    onRefresh: _loadSchedules,
+                    child: ListView.builder(
+                      padding: const EdgeInsets.all(16),
+                      itemCount: _schedules.length,
+                      itemBuilder: (context, index) {
+                        final schedule = _schedules[index];
+                        return Card(
+                          margin: const EdgeInsets.only(bottom: 8),
+                          child: ListTile(
+                            title: Text(schedule.subjectName),
+                            subtitle: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('${schedule.startAt.hour.toString().padLeft(2, '0')}:${schedule.startAt.minute.toString().padLeft(2, '0')} - ${schedule.endAt.hour.toString().padLeft(2, '0')}:${schedule.endAt.minute.toString().padLeft(2, '0')}'),
+                                if (schedule.room != null) Text('Phòng: ${schedule.room}'),
+                                if (schedule.lecturer != null) Text('GV: ${schedule.lecturer}'),
+                              ],
+                            ),
+                            trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton(
+                                  icon: const Icon(Icons.edit),
+                                  onPressed: () async {
+                                    final result = await Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => ScheduleForm(schedule: schedule),
+                                      ),
+                                    );
+                                    if (result == true) _loadSchedules();
+                                  },
+                                ),
+                                IconButton(
+                                  icon: const Icon(Icons.delete, color: Colors.red),
+                                  onPressed: () => _deleteSchedule(schedule),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: Theme.of(context).primaryColor,
-        onPressed: () => _open(),
+        onPressed: () async {
+          final result = await Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const ScheduleForm()),
+          );
+          if (result == true) _loadSchedules();
+        },
         child: const Icon(Icons.add),
       ),
     );
