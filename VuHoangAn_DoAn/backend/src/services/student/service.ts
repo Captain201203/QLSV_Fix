@@ -40,6 +40,9 @@ export const StudentService = {
     async delete(id:string){
         return StudentModel.findByIdAndDelete(id);
     }
+
+    //-------------------------------------------
+    
 }
 
 export default StudentService

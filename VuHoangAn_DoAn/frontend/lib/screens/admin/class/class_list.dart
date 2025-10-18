@@ -84,10 +84,16 @@ class _ClassListPageState extends State<ClassListPage>{
             return const Center(child: Text("Chưa có lớp học nào."));
           }
 
-          return ListView.builder(
-            padding: const EdgeInsets.all(12),
-            itemCount: classes.length,
-            itemBuilder: (context, index) {
+          return RefreshIndicator(
+            onRefresh: () async {
+              setState(() {
+                _loadClasses();
+              });
+            },
+            child: ListView.builder(
+              padding: const EdgeInsets.all(12),
+              itemCount: classes.length,
+              itemBuilder: (context, index) {
               final c = classes[index];
               return Card(
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -123,6 +129,7 @@ class _ClassListPageState extends State<ClassListPage>{
                 ),
               );
             },
+            ),
           );
         },
       ),

@@ -9,10 +9,8 @@ export interface ISchedule extends Document {
     endAt: Date;
     note?: string;
 }
-declare const _default: mongoose.Model<ISchedule, {}, {}, {}, mongoose.Document<unknown, {}, ISchedule, {}, {}> & ISchedule & Required<{
-    _id: unknown;
-}> & {
-    __v: number;
+declare const _default: mongoose.Model<ISchedule, {}, {}, {}, mongoose.Document<unknown, {}, ISchedule> & ISchedule & {
+    _id: mongoose.Types.ObjectId;
 }, any>;
 export default _default;
 //# sourceMappingURL=model.d.ts.map

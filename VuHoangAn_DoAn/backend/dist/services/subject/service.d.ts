@@ -1,14 +1,10 @@
 import { ISubject } from '../../models/subject/model.js';
 export declare const SubjectService: {
-    getAll(): Promise<(import("mongoose").Document<unknown, {}, ISubject, {}, {}> & ISubject & Required<{
-        _id: unknown;
-    }> & {
-        __v: number;
+    getAll(): Promise<(import("mongoose").Document<unknown, {}, ISubject> & ISubject & {
+        _id: import("mongoose").Types.ObjectId;
     })[]>;
-    getById(id: string): Promise<(import("mongoose").Document<unknown, {}, ISubject, {}, {}> & ISubject & Required<{
-        _id: unknown;
-    }> & {
-        __v: number;
+    getById(id: string): Promise<(import("mongoose").Document<unknown, {}, ISubject> & ISubject & {
+        _id: import("mongoose").Types.ObjectId;
     }) | null>;
     create(data: {
         subjectId: string;
@@ -16,20 +12,14 @@ export declare const SubjectService: {
         credits: number;
         department: string;
         description?: string;
-    }): Promise<import("mongoose").Document<unknown, {}, ISubject, {}, {}> & ISubject & Required<{
-        _id: unknown;
-    }> & {
-        __v: number;
+    }): Promise<import("mongoose").Document<unknown, {}, ISubject> & ISubject & {
+        _id: import("mongoose").Types.ObjectId;
     }>;
-    update(id: String, data: Partial<ISubject>): Promise<(import("mongoose").Document<unknown, {}, ISubject, {}, {}> & ISubject & Required<{
-        _id: unknown;
-    }> & {
-        __v: number;
+    update(id: String, data: Partial<ISubject>): Promise<(import("mongoose").Document<unknown, {}, ISubject> & ISubject & {
+        _id: import("mongoose").Types.ObjectId;
     }) | null>;
-    delete(id: string): Promise<(import("mongoose").Document<unknown, {}, ISubject, {}, {}> & ISubject & Required<{
-        _id: unknown;
-    }> & {
-        __v: number;
+    delete(id: string): Promise<(import("mongoose").Document<unknown, {}, ISubject> & ISubject & {
+        _id: import("mongoose").Types.ObjectId;
     }) | null>;
 };
 export default SubjectService;

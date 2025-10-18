@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/screens/admin/student/student_form.dart';
+import 'package:frontend/screens/admin/student/student_import_screen.dart';
 import '../../../models/student.dart';
 import '../../../services/student_service.dart'; // ❌ Không cần thiết nữa
 // import 'student_form.dart'; // ❌ Tạm thời không dùng
@@ -88,20 +89,26 @@ class _StudentListPageState extends State<StudentListPage> {
       if(response.statusCode == 200){
         final List<dynamic> data = jsonDecode(response.body);
 
-        setState((){
-          students = data.map((item)=>Student.fromJson(item)).toList();
-        });
+        if(mounted) {
+          setState((){
+            students = data.map((item)=>Student.fromJson(item)).toList();
+          });
+        }
       }else {
-        print('Lôic server: ${response.statusCode}');
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Lỗi server: ${response.statusCode}')),
-        );
+        print('Lỗi server: ${response.statusCode}');
+        if(mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Lỗi server: ${response.statusCode}')),
+          );
+        }
       }
     }catch(error){
       print('Lỗi kết nối API: $error');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Lỗi kết nối API: $error')),
-      );
+      if(mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Lỗi kết nối API: $error')),
+        );
+      }
     }
   }
   //----------------------------------------------------------------------------
@@ -112,9 +119,27 @@ class _StudentListPageState extends State<StudentListPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Danh sách sinh viên')),
+      appBar: AppBar(
+        title: const Text('Danh sách sinh viên'),
+        actions:[
+        IconButton(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const StudentImportScreen()),
+            );
+          },
+          icon: const Icon(Icons.upload_file),
+          tooltip: 'Import từ Excel',
+        ),
+        
+        ],
+      ),
+      
+    
       body: students.isEmpty
           ? const Center(
+
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -144,10 +169,12 @@ class _StudentListPageState extends State<StudentListPage> {
                 ],
               ),
             )
-          : ListView.separated(
-              padding: const EdgeInsets.all(12),
-              itemCount: students.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 8),
+          : RefreshIndicator(
+              onRefresh: fetchStudents,
+              child: ListView.separated(
+                padding: const EdgeInsets.all(12),
+                itemCount: students.length,
+                separatorBuilder: (_, __) => const SizedBox(height: 8),
               itemBuilder: (context, index) {
           final s = students[index];
           return Card(
@@ -214,6 +241,9 @@ class _StudentListPageState extends State<StudentListPage> {
                           title: const Text('Xác nhận xóa'),
                           content: Text('Bạn có chắc muốn xóa sinh viên "${s.studentName}" không?'),
                           actions: [
+                            
+
+
                             TextButton(
                               onPressed: () => Navigator.pop(context, false),
                               child: const Text('Hủy'),
@@ -250,6 +280,7 @@ class _StudentListPageState extends State<StudentListPage> {
           );
         },
       ),
+            ),
 
       // Nút nổi thêm sinh viên mới
       floatingActionButton: FloatingActionButton(

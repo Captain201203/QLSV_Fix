@@ -14,4 +14,6 @@ Thêm sinh viên vào lớp
 
 
 ------------------------------------------------
-lệnh chạy trên điện thoại, chạy trước flutter run: adb reverse tcp:3000 tcp:3000                   
+lệnh chạy trên điện thoại, chạy trước flutter run: adb reverse tcp:3000 tcp:3000      
+
+lệnh restart backend khi có code mới Get-Process -Name "node" -ErrorAction SilentlyContinue

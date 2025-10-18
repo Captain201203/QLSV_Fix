@@ -1,9 +1,7 @@
 import { ISchedule } from "../../models/schedule/model.js";
 export declare const ScheduleService: {
-    getByClassInRange(className: string, startAt: Date, endAt: Date): Promise<(import("mongoose").Document<unknown, {}, ISchedule, {}, {}> & ISchedule & Required<{
-        _id: unknown;
-    }> & {
-        __v: number;
+    getByClassInRange(className: string, startAt: Date, endAt: Date): Promise<(import("mongoose").Document<unknown, {}, ISchedule> & ISchedule & {
+        _id: import("mongoose").Types.ObjectId;
     })[]>;
     create(data: {
         className: string;
@@ -14,20 +12,14 @@ export declare const ScheduleService: {
         startAt: Date;
         endAt: Date;
         note?: string;
-    }): Promise<import("mongoose").Document<unknown, {}, ISchedule, {}, {}> & ISchedule & Required<{
-        _id: unknown;
-    }> & {
-        __v: number;
+    }): Promise<import("mongoose").Document<unknown, {}, ISchedule> & ISchedule & {
+        _id: import("mongoose").Types.ObjectId;
     }>;
-    update(id: string, data: Partial<ISchedule>): Promise<(import("mongoose").Document<unknown, {}, ISchedule, {}, {}> & ISchedule & Required<{
-        _id: unknown;
-    }> & {
-        __v: number;
+    update(id: string, data: Partial<ISchedule>): Promise<(import("mongoose").Document<unknown, {}, ISchedule> & ISchedule & {
+        _id: import("mongoose").Types.ObjectId;
     }) | null>;
-    delete(id: string): Promise<(import("mongoose").Document<unknown, {}, ISchedule, {}, {}> & ISchedule & Required<{
-        _id: unknown;
-    }> & {
-        __v: number;
+    delete(id: string): Promise<(import("mongoose").Document<unknown, {}, ISchedule> & ISchedule & {
+        _id: import("mongoose").Types.ObjectId;
     }) | null>;
 };
 //# sourceMappingURL=service.d.ts.map

@@ -1,5 +1,9 @@
 import { StudentService } from '../../services/student/service.js';
 import { ClassService } from '../../services/class/service.js';
+import StudentModel from '../../models/student/model.js';
+import StudentImportService from '../../services/student/import.js';
+// Không cần import xlsx, path, fs vì đã có trong service
+//Lấy sinh viên theo lớp
 export const getStudentInClass = async (req, res) => {
     try {
         const { id } = req.params;
@@ -10,6 +14,7 @@ export const getStudentInClass = async (req, res) => {
         res.status(500).json({ message: error.message });
     }
 };
+//Lấy danh sách sinh viên
 export const StudentController = {
     async getAll(req, res) {
         try {
@@ -20,6 +25,7 @@ export const StudentController = {
             res.status(500).json({ message: error.message });
         }
     },
+    //Lấy sinh viên theo id ( lấy 1 sinh viên)
     async getById(req, res) {
         try {
             const { id } = req.params; // lấy id từ tham số url
@@ -36,6 +42,7 @@ export const StudentController = {
             res.status(500).json({ message: error.message });
         }
     },
+    // Tạo sinh viên mới
     async create(req, res) {
         try {
             console.log("📝 Dữ liệu nhận được từ frontend:", req.body);
@@ -77,6 +84,7 @@ export const StudentController = {
             });
         }
     },
+    //Cập nhật thông tin sinh viên
     async update(req, res) {
         try {
             const { id } = req.params; // lấy id từ tham số url
@@ -94,6 +102,7 @@ export const StudentController = {
             res.status(500).json({ message: error.message });
         }
     },
+    // xóa sinh viên
     async delete(req, res) {
         try {
             const { id } = req.params; // lấy id từ url
@@ -109,6 +118,42 @@ export const StudentController = {
         catch (error) {
             return res.status(500).json({ message: error.message });
         }
-    }
+    },
+    async loginStudent(req, res) {
+        try {
+            const { email, studentId } = req.query;
+            const student = await StudentModel.findOne({
+                email: email,
+                studentId: studentId
+            });
+            if (student) {
+                return res.status(200).json(student);
+            }
+            else {
+                return res.status(404).json({ message: 'Thông tin đăng nhập không đúng' });
+            }
+        }
+        catch (error) {
+            return res.status(500).json({ message: error.message });
+        }
+    },
+    async importExcel(req, res) {
+        try {
+            if (!req.file) {
+                return res.status(400).json({ message: "Vui lòng chọn file" });
+            }
+            const report = await StudentImportService.importFromExcel(req.file.path);
+            return res.status(201).json({
+                message: "Import sinh viên thành công",
+                ...report,
+            });
+        }
+        catch (error) {
+            return res.status(500).json({
+                message: "Đã xảy ra lỗi khi import sinh viên",
+                error: error.message,
+            });
+        }
+    },
 };
 //# sourceMappingURL=controller.js.map

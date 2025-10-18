@@ -1,5 +1,5 @@
 export declare const createAccountForStudent: () => Promise<{
-    _id: unknown;
+    _id: any;
     name: string;
     username: string;
     password: string;

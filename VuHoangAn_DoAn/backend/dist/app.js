@@ -13,7 +13,7 @@ dotenv.config({ path: ".env.local" });
 const app = express();
 // Middleware setup
 app.use(cors({
-    origin: ['http://localhost:50507', 'http://localhost:3000', 'http://127.0.0.1:50507'],
+    origin: ['http://localhost:50507', 'http://localhost:3000', 'http://127.0.0.1:50507', 'http://localhost:57373'],
     credentials: true
 }));
 app.use(express.json());

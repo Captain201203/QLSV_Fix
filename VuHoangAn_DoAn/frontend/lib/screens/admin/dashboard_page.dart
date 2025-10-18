@@ -3,6 +3,7 @@ import 'student/student_list.dart';
 import 'account/account_list.dart';
 import 'schedule/schedule_list.dart';
 import 'subject/subject_list.dart';
+import 'class/class_list.dart';
 
 //------------- Widget hiển thị Dashboard chính của hệ thống----------------
 class DashboardPage extends StatelessWidget {
@@ -80,6 +81,17 @@ class DashboardPage extends StatelessWidget {
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const SubjectListPage()),
+              ),
+            ),
+
+            _buildDashboardCard(
+              context,
+              title: 'Quản lý lớp', // ✅ Phần quản lý môn học
+              icon: Icons.book_rounded,
+              color: Colors.blue.shade700,
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ClassListPage()),
               ),
             ),
           ],

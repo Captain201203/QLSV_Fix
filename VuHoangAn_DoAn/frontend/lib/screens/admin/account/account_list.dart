@@ -110,9 +110,11 @@ class _AccountListPageState extends State<AccountListPage> {
                       ],
                     ),
                   )
-                : ListView.builder(
-                itemCount: accounts.length,
-                itemBuilder: (context, index) {
+                : RefreshIndicator(
+                    onRefresh: _loadAccounts,
+                    child: ListView.builder(
+                      itemCount: accounts.length,
+                      itemBuilder: (context, index) {
                   final a = accounts[index];
                   return Card(
                     child: ListTile(
@@ -189,6 +191,7 @@ class _AccountListPageState extends State<AccountListPage> {
                   );
                 },
               ),
+                    ),
       ),
       // Nút nổi để tạo tài khoản sinh viên tự động
       floatingActionButton: FloatingActionButton.extended(

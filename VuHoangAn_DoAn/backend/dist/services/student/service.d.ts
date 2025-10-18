@@ -1,14 +1,10 @@
 import { IStudent } from '../../models/student/model.js';
 export declare const StudentService: {
-    getAll(): Promise<(import("mongoose").Document<unknown, {}, IStudent, {}, {}> & IStudent & Required<{
-        _id: unknown;
-    }> & {
-        __v: number;
+    getAll(): Promise<(import("mongoose").Document<unknown, {}, IStudent> & IStudent & {
+        _id: import("mongoose").Types.ObjectId;
     })[]>;
-    getById(id: string): Promise<(import("mongoose").Document<unknown, {}, IStudent, {}, {}> & IStudent & Required<{
-        _id: unknown;
-    }> & {
-        __v: number;
+    getById(id: string): Promise<(import("mongoose").Document<unknown, {}, IStudent> & IStudent & {
+        _id: import("mongoose").Types.ObjectId;
     }) | null>;
     create(data: {
         studentId: string;
@@ -17,20 +13,14 @@ export declare const StudentService: {
         dateOfBirth: Date;
         phoneNumber: string;
         email: string;
-    }): Promise<import("mongoose").Document<unknown, {}, IStudent, {}, {}> & IStudent & Required<{
-        _id: unknown;
-    }> & {
-        __v: number;
+    }): Promise<import("mongoose").Document<unknown, {}, IStudent> & IStudent & {
+        _id: import("mongoose").Types.ObjectId;
     }>;
-    update(id: string, data: Partial<IStudent>): Promise<(import("mongoose").Document<unknown, {}, IStudent, {}, {}> & IStudent & Required<{
-        _id: unknown;
-    }> & {
-        __v: number;
+    update(id: string, data: Partial<IStudent>): Promise<(import("mongoose").Document<unknown, {}, IStudent> & IStudent & {
+        _id: import("mongoose").Types.ObjectId;
     }) | null>;
-    delete(id: string): Promise<(import("mongoose").Document<unknown, {}, IStudent, {}, {}> & IStudent & Required<{
-        _id: unknown;
-    }> & {
-        __v: number;
+    delete(id: string): Promise<(import("mongoose").Document<unknown, {}, IStudent> & IStudent & {
+        _id: import("mongoose").Types.ObjectId;
     }) | null>;
 };
 export default StudentService;
