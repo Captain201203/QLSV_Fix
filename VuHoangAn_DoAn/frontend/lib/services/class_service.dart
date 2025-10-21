@@ -8,12 +8,12 @@ class ClassService{
 
   static Future<List<Class>> getClasses() async{
     final data = await ApiService.get(_endpoint);
-    return (data as List).map((item) => Class.fromJson(item)).toList();
+    return (data as List).map((item) => Class.fromJson(item)).toList(); // data as List: ép kiểu data thành List<Class>, .map((item) => Class.fromJson(item)): chuyển từng item trong List thành Class, deserialization  .toList(): chuyển kết quả map thành List<Class>
   }
 
   static Future<List<Student>> getStudentsInClass(String classId) async {
     final data = await ApiService.get("$_endpoint/$classId/students");
-    return (data as List).map((item) => Student.fromJson(item)).toList();
+    return (data as List).map((item) => Student.fromJson(item)).toList(); // data as List: ép kiểu data thành List<Student>, .map((item) => Student.fromJson(item)): chuyển từng item trong List thành Student, deserialization  .toList(): chuyển kết quả map thành List<Student>
   }
 
   static Future<Class> createClass(Class classes) async{

@@ -9,8 +9,15 @@ tạo tài khoản sinh viên
 thêm xóa sửa môn học
 thêm xóa sửa lớp học
 Thêm sinh viên vào lớp
+Tạo thời khóa biểu
+Sinh viên xem được thời khóa biểu
 
-=> tiếp theo:  tạo thời khóa biểu
+=> tiếp theo: quản lý điểm sinh viên
+              sinh viên xem được điểm ( Quản lý điểm -> danh sách lớp - > danh sách sinh viên -> danh sách môn -> nhập các trường điểm)
+              sinh viên quản lý được tài khoản ( thay đổi số điện thoại địa chỉ )
+              nghiên cứu quản lý khóa học ( lms )
+
+
 
 
 ------------------------------------------------

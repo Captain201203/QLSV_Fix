@@ -7,7 +7,7 @@ class StudentService {
 
 // Lấy danh sách sinh viên
   static Future <List<Student>> getStudents() async{
-    final data = await ApiService.get(_endpoint);
+    final data = await ApiService.get(_endpoint);// final data nhận về từ API, final dùng để khai báo biến không thay đổi được
     return (data as List).map((item) => Student.fromJson(item)).toList(); 
     // data as List: ép kiểu data thành List
     // .map((item) => Student.fromJson(item)): chuyển từng item trong List thành Student
@@ -19,14 +19,14 @@ class StudentService {
   static Future<Student> createStudent(Student student) async{
     
     final data = await ApiService.post(_endpoint, student.toJson()); // Gọi API POST với dữ liệu JSON
-    return Student.fromJson(data);
+    return Student.fromJson(data); // Trả về đối tượng Student từ dữ liệu JSON nhận được, chuyển đổi dữ liệu JSON thành đối tượng Student ( deserialization)
   }
 
 
 // sửa thông tin sinh viên
   static Future<Student> updateStudent(String id, Map<String,dynamic> updateData) async{ //updateData là Map chứa các trường cần cập nhật
-    final data = await ApiService.put("$_endpoint/$id", updateData); 
-    return Student.fromJson(data);
+    final data = await ApiService.put("$_endpoint/$id", updateData);  
+    return Student.fromJson(data); // 
     // $_endpoint/$id: endpoint với id sinh viên để cập nhật đúng đối tượng
 
   }
@@ -34,14 +34,14 @@ class StudentService {
 
 // Xóa sinh viên
   static Future<void> deleteStudent(String id) async{
-    await ApiService.delete("$_endpoint/$id");
+    await ApiService.delete("$_endpoint/$id");// gọi API delete, endpoint trỏ về students với id tương ứng
   }
 
   //Sinh viên đăng nhập
   static Future<Student?> loginStudent(String email, String studentId) async {
     try {
-      final data = await ApiService.get('/students/login?email=$email&studentId=$studentId');
-      return Student.fromJson(data);
+      final data = await ApiService.get('/students/login?email=$email&studentId=$studentId'); // Gọi API đăng nhập với email và studentId
+      return Student.fromJson(data); // Trả về đối tượng Student nếu đăng nhập thành công
     } catch (e) {
       throw Exception('Lỗi đăng nhập: $e');
     }

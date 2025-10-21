@@ -24,8 +24,8 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     _screens = [
       HomeContent(className: widget.className), // truyền className
-      StudyInfoScreen(className: widget.className),
-      const ExamScheduleScreen(),
+      StudyInfoScreen(className: widget.className), // truyền className
+      const ExamScheduleScreen(), //
       const NotificationScreen(),
       const SettingsScreen(),
     ];
@@ -34,20 +34,20 @@ class _HomeScreenState extends State<HomeScreen> {
   // Khi nhấn vào mục dưới thanh điều hướng
   void _onItemTapped(int index) {
     setState(() {
-      _selectedIndex = index;
+      _selectedIndex = index; // cập nhật chỉ mục được chọn
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _screens[_selectedIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
-        onTap: _onItemTapped,
-        selectedItemColor: Colors.blueAccent,
-        unselectedItemColor: Colors.black45,
-        type: BottomNavigationBarType.fixed,
+      body: _screens[_selectedIndex], // hiển thị màn hình của mục được chọn
+      bottomNavigationBar: BottomNavigationBar( // cài đặt thanh điều hướng dưới cùng
+        currentIndex: _selectedIndex, // chỉ mục hiện tại bằng chỉ mục được chọn
+        onTap: _onItemTapped, // gọi hàm khi nhấn vào vào mục 
+        selectedItemColor: Colors.blueAccent, // màu mục được chọn
+        unselectedItemColor: Colors.black45,// màu mục không được chọn
+        type: BottomNavigationBarType.fixed, // kiểu cố định, BottomNavigatorBarType là một enum định nghĩa các kiểu hiển thị của thanh điều hướng dưới cùng trong Flutter. fixed nghĩa là tất cả các mục sẽ được hiển thị đồng thời và có kích thước bằng
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Trang chủ'),
           BottomNavigationBarItem(icon: Icon(Icons.schedule), label: 'TKB'),
@@ -65,20 +65,20 @@ class HomeContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
+    return SingleChildScrollView( // cho phép cuộn khi nội dung vượt quá
+      child: Column( // widget dạng cột
         children: [
-          const SizedBox(height: 20),
+          const SizedBox(height: 20), // khoảng cách trên cùng
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Row(
+            padding: const EdgeInsets.symmetric(horizontal: 16), // khoảng cách 2 bên, đối xứng theo chiều ngang
+            child: Row( // widget dạng hàng 
               children: [
-                Image.network(
+                Image.network( // logo HUTECH
   'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-tELDvl_eNyJhTKgJR8nS2zRZwIURWIy_Sw&s',
   height: 45,
 ),
 
-                const SizedBox(width: 10),
+                const SizedBox(width: 10), // khoảng cách giữa logo và chữ
                 const Expanded(
                   child: Text(
                     'Tri thức - Đạo đức - Sáng tạo',
@@ -89,7 +89,7 @@ class HomeContent extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          const Divider(thickness: 1),
+          const Divider(thickness: 1), // đường kẻ ngang, độ dày 1
 
           // 🔸 Tiêu đề Truy cập nhanh
           const Padding(
