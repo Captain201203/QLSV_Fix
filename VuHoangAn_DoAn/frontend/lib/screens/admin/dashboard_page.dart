@@ -4,6 +4,7 @@ import 'account/account_list.dart';
 import 'schedule/schedule_list.dart';
 import 'subject/subject_list.dart';
 import 'class/class_list.dart';
+import 'score/classOfScore.dart';
 
 //------------- Widget hiển thị Dashboard chính của hệ thống----------------
 class DashboardPage extends StatelessWidget {
@@ -53,7 +54,7 @@ class DashboardPage extends StatelessWidget {
               context,
               title: 'Quản lý Tài khoản',
               icon: Icons.person_outline_rounded,
-              color: Colors.blue.shade500,
+              color: Colors.green.shade400,
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const AccountListPage()),
@@ -65,7 +66,7 @@ class DashboardPage extends StatelessWidget {
               context,
               title: 'Thời khóa biểu',
               icon: Icons.calendar_month_rounded,
-              color: Colors.blue.shade600,
+              color: Colors.orange.shade400,
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const ScheduleListPage()),
@@ -75,23 +76,36 @@ class DashboardPage extends StatelessWidget {
             // Card quản lý Môn học
             _buildDashboardCard(
               context,
-              title: 'Quản lý Môn học', // ✅ Phần quản lý môn học
+              title: 'Quản lý Môn học',
               icon: Icons.book_rounded,
-              color: Colors.blue.shade700,
+              color: Colors.purple.shade400,
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const SubjectListPage()),
               ),
             ),
 
+            // Card quản lý Lớp
             _buildDashboardCard(
               context,
-              title: 'Quản lý lớp', // ✅ Phần quản lý môn học
-              icon: Icons.book_rounded,
-              color: Colors.blue.shade700,
+              title: 'Quản lý Lớp',
+              icon: Icons.class_rounded,
+              color: Colors.teal.shade400,
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const ClassListPage()),
+              ),
+            ),
+
+            // Card quản lý Điểm
+            _buildDashboardCard(
+              context,
+              title: 'Quản lý Điểm',
+              icon: Icons.grade_rounded, // ✅ Sửa icon
+              color: Colors.red.shade400,
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ScoreManagementScreen()),
               ),
             ),
           ],

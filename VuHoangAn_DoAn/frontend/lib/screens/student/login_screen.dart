@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:frontend/screens/admin/admin_home_screen.dart';
 import 'home_screen.dart';
 import '../../services/student_service.dart';
-import '../../models/student.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key}); // Khởi tạo LoginScreen
@@ -51,7 +50,7 @@ class _LoginScreenState extends State<LoginScreen> {
         Navigator.pushReplacement( // chuyển trang và không thể quay lại
           context, 
           MaterialPageRoute(
-            builder: (_) => HomeScreen(className: student.className), // truyền className của sinh viên vào HomeScreenW
+            builder: (_) => HomeScreen(className: student.className, student: student), // truyền className và student vào HomeScreen
           ),
         );
 

@@ -8,5 +8,6 @@ export declare const StudentController: {
     delete(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
     loginStudent(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
     importExcel(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    getSubjectByStudent(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
 };
 //# sourceMappingURL=controller.d.ts.map

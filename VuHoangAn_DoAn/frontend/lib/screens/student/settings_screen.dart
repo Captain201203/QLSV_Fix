@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/models/student.dart';
 import 'score_screen.dart'; // 👉 Thêm dòng này để liên kết qua màn hình xem điểm
 
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key});
+  final Student student;
+
+  const SettingsScreen({super.key, required this.student});
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +33,7 @@ class SettingsScreen extends StatelessWidget {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const ScoreScreen()),
+                MaterialPageRoute(builder: (_) => ScoreScreen(student: student)),
               );
             },
           ),

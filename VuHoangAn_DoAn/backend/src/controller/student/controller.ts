@@ -150,7 +150,12 @@ export const StudentController = {
 
     async loginStudent(req: Request, res: Response){
         try{
-            const{email, studentId} = req.query;
+            const{email, studentId} = req.body;
+            
+            if (!email || !studentId) {
+                return res.status(400).json({message: "Email và mã sinh viên là bắt buộc"});
+            }
+            
             const student = await StudentModel.findOne({
                 email: email,
                 studentId: studentId
@@ -185,6 +190,21 @@ export const StudentController = {
                 message: "Đã xảy ra lỗi khi import sinh viên",
                 error: error.message,
             });
+        }
+    },
+     async getSubjectByStudent(req: Request, res: Response){
+        try{
+            const {studentId} = req.params;
+
+            if(!studentId){
+                return res.status(400).json({message: "Student ID is required"});
+            }
+
+            const subjects = await StudentService.getSubjectByStudent(studentId);
+            return res.status(200).json(subjects);
+
+        }catch(error: any){
+            return res.status(500).json({message: error.message});
         }
     },
 };

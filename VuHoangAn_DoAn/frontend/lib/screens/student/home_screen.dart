@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/screens/student/score_screen.dart';
 import 'study_info_screen.dart';
 import 'exam_schedule_screen.dart';
 import 'notification_screen.dart';
@@ -8,7 +9,9 @@ import '../../models/student.dart';
 
 class HomeScreen extends StatefulWidget {
   final String className;
-  const HomeScreen({super.key, required this.className});
+  final Student student;
+
+  const HomeScreen({super.key, required this.className, required this.student});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -23,11 +26,11 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _screens = [
-      HomeContent(className: widget.className), // truyền className
+      HomeContent(className: widget.className, student: widget.student), // truyền cả className và student
       StudyInfoScreen(className: widget.className), // truyền className
       const ExamScheduleScreen(), //
       const NotificationScreen(),
-      const SettingsScreen(),
+      SettingsScreen(student: widget.student),
     ];
   }
 
@@ -61,7 +64,9 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 class HomeContent extends StatelessWidget {
   final String className;
-  const HomeContent({super.key, required this.className});
+  final Student student;
+  
+  const HomeContent({super.key, required this.className, required this.student});
 
   @override
   Widget build(BuildContext context) {
@@ -140,6 +145,19 @@ class HomeContent extends StatelessWidget {
                     );
                   },
                 ),
+                _buildQuickItem(
+                  context,
+                  icon: Icons.score,
+                  title: 'Xem điểm',
+                  color: Colors.orangeAccent.shade100,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                        MaterialPageRoute(builder: (_) => ScoreScreen(student: student)),
+                    );
+                  },
+                ),
+
                 _buildQuickItem(
                   context,
                   icon: Icons.fact_check,

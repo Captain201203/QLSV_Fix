@@ -8,12 +8,16 @@ import scheduleRoute from "./routes/schedule/route.js";
 import { connectDB } from "./config/db.js";
 import cors from "cors";
 import accountRoute from "./routes/account/route.js";
+import courseRoute from "./routes/course/route.js";
+import lessonRoute from "./routes/lesson/route.js";
+import materialRoute from "./routes/material/route.js";
+import scoreRoute from "./routes/score/route.js";
 // Load environment variables
 dotenv.config({ path: ".env.local" });
 const app = express();
 // Middleware setup
 app.use(cors({
-    origin: ['http://localhost:50507', 'http://localhost:3000', 'http://127.0.0.1:50507', 'http://localhost:57373'],
+    origin: ['http://localhost:50507', 'http://localhost:3000', 'http://127.0.0.1:50507', 'http://localhost:57373', 'http://localhost:52310'],
     credentials: true
 }));
 app.use(express.json());
@@ -35,6 +39,10 @@ app.use("/classes", classRoute);
 app.use("/subjects", subjectRoute);
 app.use("/schedules", scheduleRoute);
 app.use("/accounts", accountRoute);
+app.use("/courses", courseRoute);
+app.use("/lessons", lessonRoute);
+app.use("/materials", materialRoute);
+app.use("/scores", scoreRoute);
 const startServer = async () => {
     try {
         await connectDB();

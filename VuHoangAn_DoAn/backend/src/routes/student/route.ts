@@ -13,7 +13,8 @@ const upload = multer({
 });
 
 router.get('/', StudentController.getAll);
-router.get('/login', StudentController.loginStudent);
+router.post('/login', StudentController.loginStudent);
+router.get('/:studentId/subjects', StudentController.getSubjectByStudent);
 router.get('/:id', StudentController.getById);
 router.post('/', StudentController.create);
 router.put('/:id',StudentController.update);

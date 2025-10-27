@@ -13,7 +13,9 @@ class ClassService{
 
   static Future<List<Student>> getStudentsInClass(String classId) async {
     final data = await ApiService.get("$_endpoint/$classId/students");
-    return (data as List).map((item) => Student.fromJson(item)).toList(); // data as List: ép kiểu data thành List<Student>, .map((item) => Student.fromJson(item)): chuyển từng item trong List thành Student, deserialization  .toList(): chuyển kết quả map thành List<Student>
+    // Backend trả về object có field 'students' chứa array
+    final studentsData = data['students'] as List;
+    return studentsData.map((item) => Student.fromJson(item)).toList();
   }
 
   static Future<Class> createClass(Class classes) async{

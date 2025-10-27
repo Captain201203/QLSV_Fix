@@ -1,4 +1,5 @@
 import '../models/student.dart';
+import '../models/subject.dart';
 import 'api_service.dart';
 
 class StudentService {
@@ -40,10 +41,28 @@ class StudentService {
   //Sinh viên đăng nhập
   static Future<Student?> loginStudent(String email, String studentId) async {
     try {
-      final data = await ApiService.get('/students/login?email=$email&studentId=$studentId'); // Gọi API đăng nhập với email và studentId
+      final data = await ApiService.post('/students/login', {
+        'email': email,
+        'studentId': studentId
+      }); // Gọi API POST đăng nhập với email và studentId trong body
       return Student.fromJson(data); // Trả về đối tượng Student nếu đăng nhập thành công
     } catch (e) {
       throw Exception('Lỗi đăng nhập: $e');
     }
   }
+
+  static Future<List<Subject>> getSubjectsByStudent(String studentId) async {
+  final data = await ApiService.get("$_endpoint/$studentId/subjects");
+
+  // Kiểm tra kiểu dữ liệu thật sự của response
+  if (data is List) {
+    // Trả về danh sách Subject
+    return data.map((item) => Subject.fromJson(item)).toList();
+  } else if (data is Map<String, dynamic>) {
+    // Nếu backend trả về 1 object duy nhất thay vì List
+    return [Subject.fromJson(data)];
+  } else {
+    throw Exception("Dữ liệu trả về không đúng định dạng");
+  }
+}
 }

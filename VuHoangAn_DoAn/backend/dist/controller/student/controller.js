@@ -2,7 +2,6 @@ import { StudentService } from '../../services/student/service.js';
 import { ClassService } from '../../services/class/service.js';
 import StudentModel from '../../models/student/model.js';
 import StudentImportService from '../../services/student/import.js';
-// Không cần import xlsx, path, fs vì đã có trong service
 //Lấy sinh viên theo lớp
 export const getStudentInClass = async (req, res) => {
     try {
@@ -121,7 +120,10 @@ export const StudentController = {
     },
     async loginStudent(req, res) {
         try {
-            const { email, studentId } = req.query;
+            const { email, studentId } = req.body;
+            if (!email || !studentId) {
+                return res.status(400).json({ message: "Email và mã sinh viên là bắt buộc" });
+            }
             const student = await StudentModel.findOne({
                 email: email,
                 studentId: studentId
@@ -143,7 +145,7 @@ export const StudentController = {
                 return res.status(400).json({ message: "Vui lòng chọn file" });
             }
             const report = await StudentImportService.importFromExcel(req.file.path);
-            return res.status(201).json({
+            return res.status(200).json({
                 message: "Import sinh viên thành công",
                 ...report,
             });
@@ -153,6 +155,19 @@ export const StudentController = {
                 message: "Đã xảy ra lỗi khi import sinh viên",
                 error: error.message,
             });
+        }
+    },
+    async getSubjectByStudent(req, res) {
+        try {
+            const { studentId } = req.params;
+            if (!studentId) {
+                return res.status(400).json({ message: "Student ID is required" });
+            }
+            const subjects = await StudentService.getSubjectByStudent(studentId);
+            return res.status(200).json(subjects);
+        }
+        catch (error) {
+            return res.status(500).json({ message: error.message });
         }
     },
 };

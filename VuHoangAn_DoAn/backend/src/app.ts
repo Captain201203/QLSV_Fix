@@ -10,7 +10,8 @@ import cors from "cors";
 import accountRoute from "./routes/account/route.js";
 import courseRoute from "./routes/course/route.js";
 import lessonRoute from "./routes/lesson/route.js";
-import materialRoute from "./routes/material/route.js"; 
+import materialRoute from "./routes/material/route.js";
+import scoreRoute from "./routes/score/route.js"; 
 
 // Load environment variables
 dotenv.config({ path: ".env.local" });
@@ -48,6 +49,7 @@ app.use("/accounts", accountRoute);
 app.use("/courses", courseRoute);
 app.use("/lessons", lessonRoute);
 app.use("/materials", materialRoute);
+app.use("/scores", scoreRoute);
 const startServer = async () => {
   try {
     await connectDB();

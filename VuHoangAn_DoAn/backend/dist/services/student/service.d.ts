@@ -22,6 +22,9 @@ export declare const StudentService: {
     delete(id: string): Promise<(import("mongoose").Document<unknown, {}, IStudent> & IStudent & {
         _id: import("mongoose").Types.ObjectId;
     }) | null>;
+    getSubjectByStudent(studentId: string): Promise<(import("mongoose").Document<unknown, {}, import("../../models/subject/model.js").ISubject> & import("../../models/subject/model.js").ISubject & {
+        _id: import("mongoose").Types.ObjectId;
+    })[]>;
 };
 export default StudentService;
 //# sourceMappingURL=service.d.ts.map
