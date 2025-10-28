@@ -46,27 +46,27 @@ async function parseExcel(filePath: string): Promise<StudentRow[]> {
   return rows;
 }
 
-function normalizeAndValidate(rows: StudentRow[]) {
-  const valid: ValidStudent[] = [];
-  const errors: RowError[] = [];
+function normalizeAndValidate(rows: StudentRow[]) {// Chuẩn hóa và validate dữ liệu
+  const valid: ValidStudent[] = []; // Dữ liệu hợp lệ
+  const errors: RowError[] = []; // Lỗi theo dòng
 
-  rows.forEach((r, idx) => {
+  rows.forEach((r, idx) => { // idx bắt đầu từ 0
     const rowIndex = idx + 2; // +2 vì header thường ở dòng 1
-    const studentId = String(r.studentId || '').trim();
-    const studentName = String(r.studentName || '').trim();
+    const studentId = String(r.studentId || '').trim(); // Chuẩn hóa: chuyển sang string và trim khoảng trắng
+    const studentName = String(r.studentName || '').trim(); // Chuẩn hóa: chuyển sang string và trim khoảng trắng
     const phoneNumber = String(r.phoneNumber || '').trim();
     const email = String(r.email || '').trim().toLowerCase();
     const className = String(r.className || '').trim();
 
-    const dob = excelDateToJSDate(r.dateOfBirth);
-    const hasMissing = !studentId || !studentName || !phoneNumber || !email || !className || !dob;
+    const dob = excelDateToJSDate(r.dateOfBirth); // Chuyển đổi ngày sinh
+    const hasMissing = !studentId || !studentName || !phoneNumber || !email || !className || !dob; // Kiểm tra trường bắt buộc
     if (hasMissing) {
       errors.push({ row: rowIndex, reason: 'Thiếu trường bắt buộc hoặc ngày sinh không hợp lệ' });
       return;
     }
 
     // Bạn có thể thêm regex phone/email ở đây nếu muốn
-    valid.push({
+    valid.push({ // Dữ liệu hợp lệ
       studentId,
       studentName,
       phoneNumber,
@@ -76,10 +76,10 @@ function normalizeAndValidate(rows: StudentRow[]) {
     });
   });
 
-  return { valid, errors };
+  return { valid, errors }; // Trả về cả dữ liệu hợp lệ và lỗi
 }
 
-async function ensureClassesExist(classNames: string[]) {
+async function ensureClassesExist(classNames: string[]) { // Kiểm tra các lớp tồn tại trong DB
   const uniq = Array.from(new Set(classNames));
   const classes = await ClassModel.find({ className: { $in: uniq } }).select('className');
   const existing = new Set(classes.map(c => c.className));

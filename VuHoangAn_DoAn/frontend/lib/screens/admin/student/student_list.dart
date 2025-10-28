@@ -122,24 +122,29 @@ class _StudentListPageState extends State<StudentListPage> {
       appBar: AppBar(
         title: const Text('Danh sách sinh viên'),
         actions:[
-        IconButton(
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const StudentImportScreen()),
-            );
-          },
-          icon: const Icon(Icons.upload_file),
-          tooltip: 'Import từ Excel',
-        ),
-        
+          // Nút Import Excel trong AppBar
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const StudentImportScreen()),
+              );
+            },
+            icon: const Icon(Icons.upload_file),
+            tooltip: 'Import từ Excel',
+          ),
+          // Nút reload danh sách
+          IconButton(
+            onPressed: fetchStudents,
+            icon: const Icon(Icons.refresh),
+            tooltip: 'Làm mới danh sách',
+          ),
         ],
       ),
       
     
       body: students.isEmpty
-          ? const Center(
-
+          ? Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -159,22 +164,131 @@ class _StudentListPageState extends State<StudentListPage> {
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'Mock Data đã được tắt\nCần kết nối API để hiển thị dữ liệu',
+                    'Hãy thêm sinh viên mới hoặc import từ Excel',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 14,
                       color: Colors.grey,
                     ),
                   ),
+                  SizedBox(height: 24),
+                  // Nút Import Excel nổi bật
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => const StudentImportScreen()),
+                          );
+                        },
+                        icon: Icon(Icons.upload_file),
+                        label: Text('Import từ Excel'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.green,
+                          foregroundColor: Colors.white,
+                          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                        ),
+                      ),
+                      SizedBox(width: 16),
+                      ElevatedButton.icon(
+                        onPressed: () async {
+                          final result = await Navigator.push<bool?>(
+                            context,
+                            MaterialPageRoute(builder: (_) => const StudentFormPage()),
+                          );
+                          if (result == true) {
+                            await fetchStudents();
+                          }
+                        },
+                        icon: Icon(Icons.person_add),
+                        label: Text('Thêm sinh viên'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.blue,
+                          foregroundColor: Colors.white,
+                          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                        ),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             )
-          : RefreshIndicator(
-              onRefresh: fetchStudents,
-              child: ListView.separated(
-                padding: const EdgeInsets.all(12),
-                itemCount: students.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 8),
+          : Column(
+              children: [
+                // Header với các nút action
+                Container(
+                  margin: EdgeInsets.all(12),
+                  padding: EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey.withOpacity(0.1),
+                        spreadRadius: 1,
+                        blurRadius: 4,
+                        offset: Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Tổng số sinh viên: ${students.length}',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.grey[700],
+                          ),
+                        ),
+                      ),
+                      // Nút Import Excel
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => const StudentImportScreen()),
+                          );
+                        },
+                        icon: Icon(Icons.upload_file, size: 18),
+                        label: Text('Import Excel'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.green,
+                          foregroundColor: Colors.white,
+                          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          minimumSize: Size(0, 36),
+                        ),
+                      ),
+                      SizedBox(width: 8),
+                      // Nút Export (nếu cần)
+                      OutlinedButton.icon(
+                        onPressed: () {
+                          // TODO: Implement export functionality
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Chức năng export đang phát triển')),
+                          );
+                        },
+                        icon: Icon(Icons.download, size: 18),
+                        label: Text('Export'),
+                        style: OutlinedButton.styleFrom(
+                          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          minimumSize: Size(0, 36),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                // Danh sách sinh viên
+                Expanded(
+                  child: RefreshIndicator(
+                    onRefresh: fetchStudents,
+                    child: ListView.separated(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      itemCount: students.length,
+                      separatorBuilder: (_, __) => const SizedBox(height: 8),
               itemBuilder: (context, index) {
           final s = students[index];
           return Card(
@@ -279,7 +393,10 @@ class _StudentListPageState extends State<StudentListPage> {
             ),
           );
         },
-      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
 
       // Nút nổi thêm sinh viên mới

@@ -9,19 +9,19 @@ export const SubjectService = {
         return SubjectModel.findById(id);
     },
 
-    async create (data:{
+    async create (data:{ // tạo mới môn học với các trường dưới đây
         subjectId: string;
         subjectName: string
         credits: number;
         department: string;
         description?: string;
     }){
-        const newSubject = new SubjectModel(data);
-        return newSubject.save();
+        const newSubject = new SubjectModel(data); // tạo instance mới của SubjectModel
+        return newSubject.save(); // lưu vào database
 
     },
 
-    async update ( id:String, data: Partial<ISubject>){
+    async update ( id:String, data: Partial<ISubject>){ // Partial là kiểu dữ liệu cho phép một số trường có thể không có
         return SubjectModel.findByIdAndUpdate(id,data,{new: true});
     },
 

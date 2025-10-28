@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/models/student.dart';
-import 'score_screen.dart'; // 👉 Thêm dòng này để liên kết qua màn hình xem điểm
+import 'score_screen.dart'; // 👉 Màn hình xem điểm
 
 class SettingsScreen extends StatelessWidget {
   final Student student;
@@ -19,43 +19,63 @@ class SettingsScreen extends StatelessWidget {
         foregroundColor: Colors.white,
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16), // Padding cho toàn bộ ListView
         children: [
-          const ListTile(
-            leading: Icon(Icons.person, color: Colors.blue),
-            title: Text('Nguyễn Phương Linh'),
-            subtitle: Text('2280601727'),
+          // 🟢 Thông tin sinh viên
+          ListTile(
+            leading: const Icon(Icons.person, color: Colors.blue),
+            title: Text(student.studentName),
+            subtitle: Text('MSSV: ${student.studentId}'),
           ),
+
           const Divider(),
+
+          // 🟢 Xem điểm
           ListTile(
             leading: const Icon(Icons.school, color: Colors.green),
             title: const Text('Xem điểm'),
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => ScoreScreen(student: student)),
+                MaterialPageRoute(
+                  builder: (_) => ScoreScreen(student: student),
+                ),
               );
             },
           ),
+
           const Divider(),
+
+          // 🟢 Bật/tắt thông báo
           SwitchListTile(
             value: true,
-            onChanged: (val) {},
+            onChanged: (val) {
+              // TODO: xử lý logic bật/tắt thông báo ở đây
+            },
             title: const Text('Nhận thông báo'),
             secondary: const Icon(Icons.notifications),
           ),
+
           const Divider(),
+
+          // 🟢 Đổi mật khẩu
           ListTile(
             leading: const Icon(Icons.lock, color: Colors.orange),
             title: const Text('Đổi mật khẩu'),
-            onTap: () {},
+            onTap: () {
+              // TODO: điều hướng sang màn hình đổi mật khẩu
+            },
           ),
+
           const Divider(),
+
+          // 🟢 Đăng xuất
           ListTile(
             leading: const Icon(Icons.logout, color: Colors.redAccent),
             title: const Text('Đăng xuất'),
             onTap: () {
-              Navigator.pop(context); // quay lại màn hình trước
+              // Ví dụ: quay lại màn hình đăng nhập
+              Navigator.pop(context);
             },
           ),
         ],

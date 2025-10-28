@@ -9,8 +9,8 @@ class StudentFormPage extends StatefulWidget {
   
   const StudentFormPage({
     super.key, 
-    this.student,
-    this.prefilledClassName,
+    this.student, // Dữ liệu sinh viên nếu đang sửa
+    this.prefilledClassName, // Tên lớp được điền sẵn
   });
 
   @override
@@ -49,19 +49,19 @@ class _StudentFormPageState extends State<StudentFormPage> {
   Future<void> _selectDateOfBirth() async {
     final DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: _selectedDateOfBirth ?? DateTime(2000),
+      initialDate: _selectedDateOfBirth ?? DateTime(2000), // mặc định 2000 nếu chưa chọn
       firstDate: DateTime(1950),
       lastDate: DateTime.now(),
     );
     if (picked != null && picked != _selectedDateOfBirth) {
-      setState(() {
+      setState(() { // cập nhật trạng thái ngày sinh đã chọn
         _selectedDateOfBirth = picked;
       });
     }
   }
 
   @override
-  void dispose() {
+  void dispose() { // dispose dùng để giải phóng bộ nhớ
     _studentIdController.dispose();
     _studentNameController.dispose();
     _emailController.dispose();
@@ -87,7 +87,7 @@ class _StudentFormPageState extends State<StudentFormPage> {
       );
 
       try{
-        final newStudent = Student(
+        final newStudent = Student( // Tạo đối tượng Student từ dữ liệu nhập
           id: widget.student?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
           studentId: _studentIdController.text,
           studentName: _studentNameController.text,

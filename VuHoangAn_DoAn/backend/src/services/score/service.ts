@@ -3,8 +3,8 @@ import StudentModel from "../../models/student/model.js";
 import SubjectModel from "../../models/subject/model.js";
 
 
-export const ScoreService = {
-    async create(data:{
+export const ScoreService = { 
+    async create(data:{ // tạo mới điểm với các trường dưới đây
         studentId: String;
         subjectId: String;
         ex1Score: Number;
@@ -16,37 +16,38 @@ export const ScoreService = {
     }): Promise<IScore>{
 
         console.log('🔍 Service create - Data received:', data);
-        const student = await StudentModel.findOne({studentId: data.studentId});
-        const subject = await SubjectModel.findOne({subjectId: data.subjectId});
+        // kiểm tra sinh viên và môn học có tồn tại không
+        const student = await StudentModel.findOne({studentId: data.studentId}); // tìm sinh viên theo studentId
+        const subject = await SubjectModel.findOne({subjectId: data.subjectId}); // tìm môn học theo subjectId
         if(!student){
             throw new Error(`Student not found`);
         }
         if(!subject){
             throw new Error(`Subject not found`);
         }
-
+        // nếu có thì tạo điểm mới
         console.log('🔍 Creating score with data:', {
-            ...data,
-            subjectName: subject.subjectName,
-            className: student.className,
+            ...data, // sao chép tất cả các trường từ data
+            subjectName: subject.subjectName, // thêm trường subjectName từ subject model
+            className: student.className, // thêm trường className từ student model
         });
-        const newScore = await ScoreModel.create({
-            ...data,
-            subjectName: subject.subjectName,
-            className: student.className,
+        const newScore = await ScoreModel.create({ // tạo điểm mới trong ScoreModel
+            ...data, // sao chép tất cả các trường từ data
+            subjectName: subject.subjectName, // thêm trường subjectName từ subject model
+            className: student.className, // thêm trường className từ student model
             
         });
         console.log('✅ Score created successfully:', newScore);
         return newScore;
     },
 
-    async getAll(filter: any = {}) : Promise<IScore[]>{
-        const query : any = {};
+    async getAll(filter: any = {}) : Promise<IScore[]>{ // lấy tất cả điểm với bộ lọc tùy chọn, Promise dùng để định nghĩa kiểu trả về là bất đồng bộ
+        const query : any = {}; // khởi tạo query rỗng
         if(filter.studentId){
-            query.studentId = filter.studentId;
+            query.studentId = filter.studentId; // nếu có studentId trong filter thì thêm vào query
         }
         if(filter.subjectId){
-            query.subjectId = filter.subjectId;
+            query.subjectId = filter.subjectId; // nếu có subjectId trong filter thì thêm vào query
         }
         if(filter.semester){
             query.semester = filter.semester;
@@ -67,10 +68,10 @@ export const ScoreService = {
         if (!score) throw new Error("Không tìm thấy điểm để cập nhật");
         
         // Cập nhật các field
-        Object.assign(score, data);
+        Object.assign(score, data); // gán các trường từ data vào score, Object.assign dùng để sao chép giá trị từ đối tượng này sang đối tượng khác
         
         // Lưu để trigger pre-save hook
-        const updated = await score.save();
+        const updated = await score.save(); // lưu điểm đã được cập nhật
         return updated;
       },
     

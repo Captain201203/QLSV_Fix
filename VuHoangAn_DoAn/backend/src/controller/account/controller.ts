@@ -1,9 +1,9 @@
 import {Request, Response} from 'express';
 import { createAccountForStudent } from '../../services/account/service.js';
 
-export const generateAccount = async ( req: Request, res: Response) => {
+export const generateAccount = async ( req: Request, res: Response) => { // tạo tài khoản cho sinh viên
     try{
-        const result = await createAccountForStudent();
+        const result = await createAccountForStudent(); // gọi service tạo tài khoản
         res.json({
             message: "Tạo thành công tài khoản sinh viên",
             total: result.length,

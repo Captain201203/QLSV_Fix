@@ -5,19 +5,19 @@ import bcrypt from "bcrypt";
 export const createAccountForStudent = async () => {
     try {
         // Lấy tất cả sinh viên từ database
-        const students = await Student.find();
+        const students = await Student.find(); 
         
         if (students.length === 0) {
             throw new Error('Không có sinh viên nào trong hệ thống');
         }
 
-        const result = [];
+        const result = []; // Mảng để lưu kết quả tạo tài khoản
         
         for (const student of students) {
             try {
                 // Kiểm tra xem tài khoản đã tồn tại chưa
-                const existingAccount = await Account.findOne({ email: student.email });
-                
+                const existingAccount = await Account.findOne({ email: student.email }); // kiểm tra email 
+                // nếu tồn tại thì trả về thông tin tài khoản đã có, nếu chưa thì tạo tài khoản
                 if (existingAccount) {
                     // Nếu đã tồn tại, trả về thông tin có sẵn
                     result.push({
@@ -30,17 +30,17 @@ export const createAccountForStudent = async () => {
                     });
                 } else {
                     // Tạo mật khẩu hash từ studentId (MSSV)
-                    const hashedPassword = await bcrypt.hash(student.studentId, 10);
+                    const hashedPassword = await bcrypt.hash(student.studentId, 10); // tạo mật khẩu bằng mssv,  bcrypt với độ phức tạp là 10
                     
                     // Tạo tài khoản mới
-                    const newAccount = await Account.create({
+                    const newAccount = await Account.create({ // tạo tài khoản
                         studentName: student.studentName,
                         email: student.email,
                         password: hashedPassword,
                         role: 'sinh viên'
                     });
                     
-                    result.push({
+                    result.push({ // Thêm thông tin tài khoản mới vào kết quả
                         _id: newAccount._id,
                         name: newAccount.studentName,
                         username: newAccount.email,
@@ -63,7 +63,7 @@ export const createAccountForStudent = async () => {
             }
         }
         
-        return result;
+        return result; // trả về mảng tài khoản
         
     } catch (error: any) {
         console.error('Lỗi trong createAccountForStudent:', error.message);

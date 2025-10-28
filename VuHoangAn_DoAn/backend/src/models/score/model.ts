@@ -40,7 +40,7 @@ ScoreSchema.index({subjectId: 1, semester: 1});
 ScoreSchema.index({academicYear: 1, semester: 1});
 ScoreSchema.index({studentId: 1, subjectId: 1, semester: 1, academicYear: 1 },{unique: true});
 
-ScoreSchema.pre('save', function(next){
+ScoreSchema.pre('save', function(next){ // chạy trước khi lưu điểm, pre hook sẽ chạy trước khi thực hiện hành động lưu dữ liệu
     const score = this as IScore;
 
     console.log('🔍 Pre-save hook running...');
